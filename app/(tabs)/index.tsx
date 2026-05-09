@@ -1,98 +1,126 @@
 import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
+import { Link } from 'expo-router';
+import { StyleSheet, TouchableOpacity, View } from 'react-native';
 
-import { HelloWave } from '@/components/hello-wave';
 import ParallaxScrollView from '@/components/parallax-scroll-view';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
-import { Link } from 'expo-router';
+
+const features = [
+  'Patient-controlled liquid dosing',
+  'Non-controlled medication support',
+  'Tamper-resistant bedside housing',
+  'Clinical workflow integration',
+];
 
 export default function HomeScreen() {
   return (
     <ParallaxScrollView
-      headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
+      headerBackgroundColor={{ light: '#D7F4FB', dark: '#17333F' }}
       headerImage={
-        <Image
-          source={require('@/assets/images/partial-react-logo.png')}
-          style={styles.reactLogo}
-        />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Welcome!</ThemedText>
-        <HelloWave />
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 1: Try it</ThemedText>
-        <ThemedText>
-          Edit <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> to see changes.
-          Press{' '}
-          <ThemedText type="defaultSemiBold">
-            {Platform.select({
-              ios: 'cmd + d',
-              android: 'cmd + m',
-              web: 'F12',
-            })}
-          </ThemedText>{' '}
-          to open developer tools.
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <Link href="/modal">
-          <Link.Trigger>
-            <ThemedText type="subtitle">Step 2: Explore</ThemedText>
-          </Link.Trigger>
-          <Link.Preview />
-          <Link.Menu>
-            <Link.MenuAction title="Action" icon="cube" onPress={() => alert('Action pressed')} />
-            <Link.MenuAction
-              title="Share"
-              icon="square.and.arrow.up"
-              onPress={() => alert('Share pressed')}
+        <View style={styles.heroGraphic}>
+          <View style={styles.headerImages}>
+            <Image
+              source={{
+                uri: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'><circle cx='30' cy='60' r='18' fill='%23fff'/><circle cx='90' cy='30' r='16' fill='%23fff'/><circle cx='90' cy='90' r='16' fill='%23fff'/><line x1='44' y1='60' x2='74' y2='36' stroke='%23fff' stroke-width='8' stroke-linecap='round'/><line x1='44' y1='60' x2='74' y2='84' stroke='%23fff' stroke-width='8' stroke-linecap='round'/></svg>"
+              }}
+              style={styles.headerImage}
             />
-            <Link.Menu title="More" icon="ellipsis">
-              <Link.MenuAction
-                title="Delete"
-                icon="trash"
-                destructive
-                onPress={() => alert('Delete pressed')}
-              />
-            </Link.Menu>
-          </Link.Menu>
-        </Link>
-
+            <Image
+              source={{
+                uri: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'><path d='M36 20h12v16a6 6 0 0 0 6 6h12a6 6 0 0 0 6-6V20h12a4 4 0 0 1 4 4v12a24 24 0 0 1 -8 18l-20 22v16h-8V76L48 54a24 24 0 0 1 -8-18V24a4 4 0 0 1 4-4z' fill='%23fff'/><circle cx='78' cy='28' r='5' fill='%23fff'/></svg>"
+              }}
+              style={styles.headerImage}
+            />
+          </View>
+          <ThemedText type="title" style={styles.heroTitle}>
+            P-COLD
+          </ThemedText>
+          <ThemedText type="subtitle" style={styles.heroSubtitle}>
+            Patient-Controlled Oral Liquid Dispenser
+          </ThemedText>
+        </View>
+      }>
+      <ThemedView style={styles.section}>
+        <ThemedText type="subtitle">A novel bedside medication system</ThemedText>
         <ThemedText>
-          {`Tap the Explore tab to learn more about what's included in this starter app.`}
+          The P-COLD app shares the research, design, and clinical workflow for a device that turns a
+          standard PCA pump into a secure oral liquid medication dispenser for non-controlled drugs.
         </ThemedText>
       </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 3: Get a fresh start</ThemedText>
+      <ThemedView style={styles.section}>
+        <ThemedText type="subtitle">Why it matters</ThemedText>
         <ThemedText>
-          {`When you're ready, run `}
-          <ThemedText type="defaultSemiBold">npm run reset-project</ThemedText> to get a fresh{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> directory. This will move the current{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> to{' '}
-          <ThemedText type="defaultSemiBold">app-example</ThemedText>.
+          Inpatients often wait for nurses to deliver oral acetaminophen and other non-opioid medicines.
+          P-COLD empowers patients, reduces delays, and protects nursing resources.
         </ThemedText>
+      </ThemedView>
+      <ThemedView style={styles.section}>
+        <ThemedText type="subtitle">Key benefits</ThemedText>
+        {features.map((item) => (
+          <ThemedText key={item} style={styles.bulletPoint}>
+            • {item}
+          </ThemedText>
+        ))}
+      </ThemedView>
+      <ThemedView style={styles.actionContainer}>
+        <Link href="/explore">
+          <TouchableOpacity style={styles.actionButton} activeOpacity={0.8}>
+            <ThemedText type="defaultSemiBold" style={styles.actionText}>
+              Read research and workflow details
+            </ThemedText>
+          </TouchableOpacity>
+        </Link>
       </ThemedView>
     </ParallaxScrollView>
   );
 }
 
 const styles = StyleSheet.create({
-  titleContainer: {
-    flexDirection: 'row',
+  heroGraphic: {
+    flex: 1,
     alignItems: 'center',
-    gap: 8,
+    justifyContent: 'center',
+    width: '100%',
+    gap: 10,
+    paddingTop: 24,
   },
-  stepContainer: {
-    gap: 8,
-    marginBottom: 8,
+  heroTitle: {
+    color: '#fff',
+    textAlign: 'center',
   },
-  reactLogo: {
-    height: 178,
-    width: 290,
-    bottom: 0,
-    left: 0,
-    position: 'absolute',
+  heroSubtitle: {
+    color: '#E6F5FC',
+    textAlign: 'center',
+    fontSize: 18,
+  },
+  headerImages: {
+    flexDirection: 'row',
+    gap: 14,
+    marginBottom: 12,
+  },
+  headerImage: {
+    width: 84,
+    height: 84,
+  },
+  section: {
+    gap: 10,
+  },
+  bulletPoint: {
+    marginTop: 4,
+  },
+  actionContainer: {
+    alignItems: 'center',
+    marginTop: 8,
+  },
+  actionButton: {
+    backgroundColor: '#0a7ea4',
+    paddingVertical: 14,
+    paddingHorizontal: 20,
+    borderRadius: 14,
+  },
+  actionText: {
+    color: '#fff',
+    textAlign: 'center',
   },
 });

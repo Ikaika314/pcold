@@ -1,112 +1,101 @@
 import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
-import { Collapsible } from '@/components/ui/collapsible';
 import { ExternalLink } from '@/components/external-link';
 import ParallaxScrollView from '@/components/parallax-scroll-view';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
-import { IconSymbol } from '@/components/ui/icon-symbol';
-import { Fonts } from '@/constants/theme';
+import { Collapsible } from '@/components/ui/collapsible';
 
-export default function TabTwoScreen() {
+export default function ResearchScreen() {
   return (
     <ParallaxScrollView
-      headerBackgroundColor={{ light: '#D0D0D0', dark: '#353636' }}
+      headerBackgroundColor={{ light: '#F3E8D1', dark: '#3B2A18' }}
       headerImage={
-        <IconSymbol
-          size={310}
-          color="#808080"
-          name="chevron.left.forwardslash.chevron.right"
-          style={styles.headerImage}
-        />
+        <View style={styles.heroGraphic}>
+          <Image
+            source={{
+              uri: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'><rect x='20' y='20' width='80' height='80' rx='20' fill='%23fff'/><path d='M40 40h40v12H40zM42 60h36v10H42zM44 76h32v8H44z' fill='%233B2A18'/><circle cx='80' cy='90' r='6' fill='%23fff'/></svg>"
+            }}
+            style={styles.headerImage}
+          />
+          <ThemedText type="title" style={styles.heroTitle}>
+            Research & Design
+          </ThemedText>
+        </View>
       }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText
-          type="title"
-          style={{
-            fontFamily: Fonts.rounded,
-          }}>
-          Explore
+      <ThemedView style={styles.section}>
+        <ThemedText type="subtitle">Clinical challenge</ThemedText>
+        <ThemedText>
+          Delays in delivering non-opioid oral medications such as acetaminophen worsen postoperative pain,
+          increase opioid use, and consume nursing resources.
         </ThemedText>
       </ThemedView>
-      <ThemedText>This app includes example code to help you get started.</ThemedText>
-      <Collapsible title="File-based routing">
+      <Collapsible title="How P-COLD works">
         <ThemedText>
-          This app has two screens:{' '}
-          <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> and{' '}
-          <ThemedText type="defaultSemiBold">app/(tabs)/explore.tsx</ThemedText>
+          P-COLD is a bedside housing that secures a standard PCA pump and delivers measured liquid doses
+          into a cup when the patient presses a PCA-style remote button. The system preserves programmed safety
+          limits and prevents unauthorized access.
         </ThemedText>
+      </Collapsible>
+      <Collapsible title="Device design highlights">
+        <ThemedText type="defaultSemiBold">Modular components</ThemedText>
+        <ThemedText>• Base unit with attachment points</ThemedText>
+        <ThemedText>• Reinforced lid with cup recess and remote holder</ThemedText>
+        <ThemedText>• Pump cover with transparent display window</ThemedText>
+        <ThemedText>• Tube stand for precise stream alignment</ThemedText>
+      </Collapsible>
+      <Collapsible title="Validation and usability">
         <ThemedText>
-          The layout file in <ThemedText type="defaultSemiBold">app/(tabs)/_layout.tsx</ThemedText>{' '}
-          sets up the tab navigator.
+          Bench tests showed dose accuracy within ±5% across repeated doses. Simulated use by volunteers and staff
+          confirmed intuitive operation and rapid setup.
         </ThemedText>
-        <ExternalLink href="https://docs.expo.dev/router/introduction">
-          <ThemedText type="link">Learn more</ThemedText>
+      </Collapsible>
+      <Collapsible title="Clinical workflow">
+        <ThemedText>
+          Pharmacy prepares medication and programs the PCA pump. Nurses scan a QR code for setup instructions.
+          Patients request doses themselves while nurses monitor and verify each event.
+        </ThemedText>
+      </Collapsible>
+      <Collapsible title="Future directions">
+        <ThemedText>
+          Ongoing pilot studies are evaluating patient experience, nurse workload, and medication timeliness. Future
+          work includes EHR integration, automated dose logging, and broader medication support.
+        </ThemedText>
+      </Collapsible>
+      <ThemedView style={styles.footer}>
+        <ThemedText type="subtitle">Published study</ThemedText>
+        <ExternalLink href="https://doi.org/10.2147/MDER.S582446">
+          <ThemedText type="link">Medical Devices: Evidence and Research, 2026</ThemedText>
         </ExternalLink>
-      </Collapsible>
-      <Collapsible title="Android, iOS, and web support">
-        <ThemedText>
-          You can open this project on Android, iOS, and the web. To open the web version, press{' '}
-          <ThemedText type="defaultSemiBold">w</ThemedText> in the terminal running this project.
-        </ThemedText>
-      </Collapsible>
-      <Collapsible title="Images">
-        <ThemedText>
-          For static images, you can use the <ThemedText type="defaultSemiBold">@2x</ThemedText> and{' '}
-          <ThemedText type="defaultSemiBold">@3x</ThemedText> suffixes to provide files for
-          different screen densities
-        </ThemedText>
-        <Image
-          source={require('@/assets/images/react-logo.png')}
-          style={{ width: 100, height: 100, alignSelf: 'center' }}
-        />
-        <ExternalLink href="https://reactnative.dev/docs/images">
-          <ThemedText type="link">Learn more</ThemedText>
-        </ExternalLink>
-      </Collapsible>
-      <Collapsible title="Light and dark mode components">
-        <ThemedText>
-          This template has light and dark mode support. The{' '}
-          <ThemedText type="defaultSemiBold">useColorScheme()</ThemedText> hook lets you inspect
-          what the user&apos;s current color scheme is, and so you can adjust UI colors accordingly.
-        </ThemedText>
-        <ExternalLink href="https://docs.expo.dev/develop/user-interface/color-themes/">
-          <ThemedText type="link">Learn more</ThemedText>
-        </ExternalLink>
-      </Collapsible>
-      <Collapsible title="Animations">
-        <ThemedText>
-          This template includes an example of an animated component. The{' '}
-          <ThemedText type="defaultSemiBold">components/HelloWave.tsx</ThemedText> component uses
-          the powerful{' '}
-          <ThemedText type="defaultSemiBold" style={{ fontFamily: Fonts.mono }}>
-            react-native-reanimated
-          </ThemedText>{' '}
-          library to create a waving hand animation.
-        </ThemedText>
-        {Platform.select({
-          ios: (
-            <ThemedText>
-              The <ThemedText type="defaultSemiBold">components/ParallaxScrollView.tsx</ThemedText>{' '}
-              component provides a parallax effect for the header image.
-            </ThemedText>
-          ),
-        })}
-      </Collapsible>
+      </ThemedView>
     </ParallaxScrollView>
   );
 }
 
 const styles = StyleSheet.create({
-  headerImage: {
-    color: '#808080',
-    bottom: -90,
-    left: -35,
-    position: 'absolute',
+  heroGraphic: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    width: '100%',
+    gap: 10,
+    paddingTop: 24,
   },
-  titleContainer: {
-    flexDirection: 'row',
+  heroTitle: {
+    color: '#fff',
+    textAlign: 'center',
+  },
+  headerImage: {
+    width: 96,
+    height: 96,
+    marginBottom: 12,
+  },
+  section: {
+    gap: 10,
+  },
+  footer: {
     gap: 8,
+    marginTop: 12,
   },
 });
